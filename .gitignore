@@ -1,0 +1,80 @@
+# npm 和 Electron 依赖、缓存
+node_modules/
+.npm/
+npm-cache/
+.cache/
+builder-cache/
+
+# esbuild 生成的界面文件，保留 ui/index.html 和 ui/studio.ico
+/ui/studio.js
+/ui/studio.css
+/ui/*.map
+
+# 打包产物、安装包和本地交付文件
+/dist/
+/out/
+/release/
+/outputs/
+*.asar
+*.exe
+*.msi
+*.blockmap
+*.zip
+
+# 本地接口设置、凭据和签名证书
+.env
+.env.*
+!.env.example
+.npmrc
+*.local
+*.local.json
+config.json
+settings.json
+credentials.json
+secrets.json
+secrets/
+*.key
+*.pem
+*.pfx
+*.p12
+
+# 本机项目、媒体库、导出目录及 SQLite 的日志和备份文件
+/userData/
+/app-data/
+/projects/
+Media/
+/imports/
+/exports/
+/backups/
+*.sqlite*
+*.db
+*.db-*
+*.bak
+*.mp4
+*.mov
+*.webm
+*.mp3
+*.m4a
+*.wav
+*.ogg
+
+# 桌面回归测试、日志和临时文件
+/board-check-*/
+/check-*/
+/settings-*/
+/optics-*/
+/studio-*/
+/test-results/
+/coverage/
+/*.png
+*.log
+*.tmp
+*.part
+*.dmp
+
+# 编辑器和操作系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

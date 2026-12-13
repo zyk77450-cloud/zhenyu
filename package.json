@@ -1,0 +1,69 @@
+{
+  "name": "framegrove-studio",
+  "productName": "帧屿 Studio",
+  "version": "0.7.0",
+  "private": true,
+  "description": "AI 创作画布与视频剪辑工作站",
+  "author": "Framegrove",
+  "main": "main.cjs",
+  "scripts": {
+    "build": "node build.cjs",
+    "start": "npm run build && electron .",
+    "dist": "node node_modules/electron/install.js && npm run build && electron-builder --win nsis --x64",
+    "test": "npm run build && node protocol-test.cjs && node huanling-test.cjs && node motion-test.cjs && node board-test.cjs && node settings-test.cjs && node test.cjs && node optics-test.cjs && node studio-test.cjs"
+  },
+  "devDependencies": {
+    "@ffmpeg-installer/win32-x64": "4.1.0",
+    "@xyflow/react": "^12.9.0",
+    "d3-ease": "3.0.2",
+    "electron": "45.2.1",
+    "electron-builder": "^26.0.12",
+    "esbuild": "^0.25.0",
+    "jsep": "1.4.0",
+    "lucide-react": "^0.562.0",
+    "playwright-core": "^1.56.1",
+    "prettier": "^3.7.0",
+    "react": "19.2.5",
+    "react-dom": "19.2.5",
+    "resedit": "1.7.2",
+    "three": "0.180.0"
+  },
+  "build": {
+    "appId": "studio.framegrove.win",
+    "artifactName": "Framegrove-Setup-${version}.${ext}",
+    "asar": true,
+    "afterPack": "./windows-brand.cjs",
+    "electronDist": "node_modules/electron/dist",
+    "files": [
+      "main.cjs",
+      "preload.cjs",
+      "relay.cjs",
+      "profiles.cjs",
+      "huanling.cjs",
+      "render.cjs",
+      "ui/*",
+      "notices/*"
+    ],
+    "extraResources": [
+      {
+        "from": "node_modules/@ffmpeg-installer/win32-x64/ffmpeg.exe",
+        "to": "ffmpeg.exe"
+      }
+    ],
+    "win": {
+      "icon": "ui/studio.ico",
+      "target": "nsis",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": "always",
+      "perMachine": false,
+      "installerLanguages": [
+        "zh_CN",
+        "en_US"
+      ]
+    }
+  }
+}

@@ -1,0 +1,616 @@
+.picture {
+  isolation: isolate;
+}
+.picture .penOverlay {
+  touch-action: none;
+  cursor: crosshair;
+  z-index: 8;
+}
+.penOverlay circle,
+.graphPlot :is(.graphKey, .tangent) {
+  cursor: grab;
+}
+.penOverlay circle:hover,
+.graphPlot :is(.graphKey, .tangent):hover {
+  fill: white;
+  stroke: #ff9c65;
+}
+.picture .penTools {
+  inset: 10px 10px auto auto;
+  z-index: 9;
+  width: auto;
+  height: auto;
+  background: #19191ef5;
+  border: 1px solid #454545;
+  border-radius: 6px;
+  gap: 4px;
+  padding: 3px 4px 3px 9px;
+  font-size: 12px;
+}
+.penTools button {
+  padding: 5px;
+}
+.editor .bin .sceneTools {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2px;
+  margin: 0 0 12px;
+  padding: 7px 0;
+  border-block: 1px solid var(--line);
+}
+.sceneTools button {
+  flex-direction: column;
+  font-size: 11px;
+  gap: 3px;
+  padding: 5px 0;
+  color: #d3d3d9;
+}
+.sceneTools button:hover svg,
+.extraGroup > button:hover {
+  color: var(--mint);
+}
+.inspector .sources select {
+  max-width: 65%;
+  padding: 4px;
+}
+.inspector .extraGroup > button {
+  padding: 0 0 6px;
+  color: #ced2d9;
+  font-size: 12px;
+}
+.inspector .extraGroup .numericGrid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+.inspector .extraGroup label {
+  font-size: 12px;
+}
+.inspector .extraGroup input {
+  flex: 1;
+  width: 0;
+}
+.inspector input[type="checkbox"] {
+  width: 15px;
+  height: 15px;
+}
+.graphEditor {
+  display: grid;
+  grid-template-rows: 42px minmax(0, 1fr);
+  min-height: 0;
+  background: #131315;
+}
+.graphBar {
+  padding: 3px 16px;
+  border-bottom: 1px solid var(--line);
+  font-size: 12px;
+}
+.graphBar strong {
+  font-size: 13px;
+  white-space: nowrap;
+  max-width: 24%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.graphBar select,
+.graphBar button {
+  padding: 4px 8px;
+}
+.graphBar .toggle {
+  width: 180px;
+}
+.graphBar output {
+  color: var(--mint);
+  font-family: Consolas, monospace;
+}
+.graphPlot {
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: crosshair;
+}
+.graphPlot text {
+  fill: #a1a1aa;
+  font:
+    11px Consolas,
+    monospace;
+}
+.graphPlot .gridline {
+  stroke: #29292d;
+}
+.graphPlot line,
+.graphPlot polyline {
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
+@media (max-width: 1150px) {
+  .editor .tools.row button {
+    padding-inline: 3px;
+    margin-right: 0;
+    font-size: 11px;
+  }
+  .editor .tools.row input {
+    width: 60px;
+  }
+  .editor .tools.row .shutter select {
+    font-size: 11px;
+  }
+  .editor .tools.row .backGroup {
+    max-width: 50px;
+  }
+}
+.rendered > :is([data-media], .adjustment) {
+  visibility: hidden;
+}
+.editor .trackName {
+  width: 390px;
+  gap: 2px;
+  padding-inline: 6px;
+}
+.editor .track {
+  height: 31px;
+}
+.editor .trackName button {
+  height: 24px;
+  border-radius: 3px;
+}
+.editor .trackName .layerSelect {
+  flex: 1;
+  min-width: 0;
+  cursor: grab;
+  font-size: 12px;
+}
+.editor .trackName select {
+  width: 102px;
+  flex: none;
+}
+.editor .trackName small {
+  width: 20px;
+  text-align: center;
+  font-size: 11px;
+}
+.editor .columns span:first-child {
+  width: 228px;
+  padding-left: 80px;
+}
+.editor .columns b {
+  width: 53px;
+  font-size: 11px;
+  font-weight: 500;
+}
+.editor .clip,
+.editor .nullClip {
+  top: 2px;
+  bottom: 2px;
+  padding: 4px 9px;
+  border-radius: 2px;
+}
+.editor .cameraClip {
+  background: #3f4931;
+  color: #d8eac0;
+  border-color: #697948;
+}
+.editor .picked {
+  border-color: #f4f5ff;
+}
+.editor .indent {
+  width: 21px;
+}
+.editor .noParent {
+  width: 125px;
+}
+.editor .dim3d svg {
+  color: #56565d;
+}
+.editor .activeProp svg,
+.editor .currentProp .propName {
+  color: var(--mint);
+}
+.editor .propGroup,
+.editor .channel .track {
+  height: 26px;
+  border-color: #222226;
+}
+.editor .propGroup .trackName {
+  padding-left: 26px;
+}
+.editor .propGroup button {
+  font-size: 12px;
+  color: #cccdd1;
+}
+.editor .channel .trackName {
+  background: #151517;
+  padding-left: 48px;
+  padding-right: 10px;
+}
+.editor .channel .trackName button {
+  padding: 2px 4px;
+}
+.editor .channel .propName {
+  flex: 1;
+  justify-content: flex-start;
+  font-size: 12px;
+  color: #bebfc7;
+}
+.editor .channel .trackName input {
+  width: 76px;
+  background: transparent;
+  border: none;
+  color: #98cafa;
+  padding: 2px 4px;
+  text-align: right;
+  font:
+    12px Consolas,
+    monospace;
+}
+.editor .channel .trackName input:read-only {
+  color: #f3aa8e;
+}
+.channel input::-webkit-inner-spin-button {
+  appearance: none;
+}
+.editor .channel .lane {
+  background: #101012;
+}
+.editor .currentProp .lane,
+.editor .currentProp .trackName {
+  background: #222329;
+}
+.editor .channel .marker {
+  top: 5px;
+}
+.editor .marker:not(.onFrame) svg {
+  fill: #a4a7b5;
+  color: #a4a7b5;
+}
+.exprRow {
+  position: sticky;
+  left: 0;
+  width: 390px;
+  background: #1e1e22;
+  padding: 4px 9px 5px 35px;
+  z-index: 4;
+}
+.exprRow .row {
+  gap: 3px;
+}
+.exprRow :is(input, button, select) {
+  font-size: 12px;
+  padding: 4px;
+}
+.exprRow input {
+  flex: 1;
+  min-width: 0;
+  font:
+    12px Consolas,
+    monospace;
+  color: #ffd1b7;
+}
+.exprRow select {
+  width: 57px;
+}
+.exprError {
+  font-size: 11px;
+  color: #ffac92;
+  overflow-wrap: anywhere;
+}
+.timeline > div {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.timeline > div > * {
+  flex-shrink: 0;
+}
+.dropSpace {
+  flex: 1;
+  margin-left: 390px;
+  min-height: 52px;
+}
+.editor .poseHeader select {
+  width: 90px;
+  font-size: 12px;
+  padding: 4px;
+}
+.effectButtons button,
+.fxDetails {
+  font-size: 12px;
+}
+.fxDetails summary {
+  color: #c6c7d0;
+  cursor: pointer;
+}
+.fxDetails label {
+  margin-top: 10px;
+}
+.cameraName {
+  max-width: 33%;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.editor .tools {
+  white-space: nowrap;
+  overflow-x: auto;
+}
+@media (max-width: 1280px) {
+  .editor .tools {
+    gap: 1px;
+    padding-inline: 5px;
+  }
+  .editor .tools button {
+    padding-inline: 4px;
+    gap: 3px;
+  }
+  .editor .tools input {
+    width: 68px;
+  }
+  .editor .tools .shutter svg {
+    display: none;
+  }
+}
+.shutter {
+  gap: 3px;
+  white-space: nowrap;
+}
+.shutter select {
+  width: auto;
+  padding: 3px 5px;
+  background: var(--panel);
+}
+.tools button:nth-child(2),
+.tools button:nth-child(3) {
+  color: #d5d4dc;
+  margin-right: 4px;
+}
+.tools button:first-child {
+  margin-right: 0;
+}
+@media (max-width: 1200px) {
+  .tools button {
+    padding-inline: 5px;
+  }
+  .tools input {
+    width: 90px;
+  }
+}
+.inspector .panelTabs {
+  position: sticky;
+  top: -14px;
+  background: var(--panel);
+  padding: 11px 0 6px;
+  z-index: 2;
+  margin-top: -14px;
+}
+.inspector .panelTabs .active {
+  color: var(--mint);
+}
+.inspector > * {
+  flex-shrink: 0;
+}
+.panelBody {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  font-size: 12px;
+}
+.curveNav {
+  gap: 2px;
+  color: #ccced3;
+  white-space: nowrap;
+}
+.panelBody .row button,
+.curveNav select {
+  padding: 5px 6px;
+}
+.panelBody .curveNav button {
+  padding: 4px;
+}
+.curve {
+  width: 100%;
+  height: auto;
+  display: block;
+  background: #101012;
+  border-radius: 6px;
+  touch-action: none;
+}
+.knob {
+  cursor: grab;
+  pointer-events: all;
+}
+.knob:hover {
+  fill: #cad1ff;
+}
+.curveFields {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr) 26px;
+  gap: 4px;
+}
+.curveFields input,
+.curveFields button {
+  padding: 4px 2px;
+  text-align: center;
+  font-size: 12px;
+}
+.curveFields input::-webkit-inner-spin-button {
+  display: none;
+}
+.curveActions .applyCurve {
+  flex: 1;
+  background: var(--mint);
+  color: #151517;
+  font-weight: 600;
+}
+.curveActions .applyCurve:hover:not(:disabled) {
+  background: #d6e6a7;
+  color: #111;
+}
+.presets,
+.motionActions {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 5px;
+}
+.presets button,
+.motionActions button {
+  display: flex;
+  flex-direction: column;
+  padding: 5px 0;
+  gap: 2px;
+  background: #232326;
+  font-size: 11px;
+  color: #cccdd2;
+}
+.presets svg,
+.stored svg {
+  color: #d3d5ff;
+}
+.motionActions button.mint {
+  color: var(--mint);
+  background: #32372b;
+}
+.motionActions svg {
+  margin-block: 2px;
+  color: #c3c7ff;
+}
+.saveCurve input {
+  flex: 1;
+  padding: 6px;
+}
+.panelBody .stored {
+  border-bottom: 1px solid var(--line);
+  gap: 2px;
+}
+.anchorGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 32px);
+  grid-template-rows: repeat(3, 29px);
+  padding: 4px;
+  background: #111113;
+  border-radius: 6px;
+}
+.anchorGrid button span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #87878e;
+}
+.anchorGrid button.pinOn {
+  background: #303429;
+}
+.anchorGrid button.pinOn span {
+  background: var(--mint);
+  box-shadow:
+    0 0 0 3px #303429,
+    0 0 0 4px var(--mint);
+}
+.motionTop {
+  gap: 20px;
+}
+.keyCopy button {
+  flex: 1;
+  font-size: 12px;
+}
+.motionBody .subTitle {
+  gap: 4px;
+}
+.motionBody .subTitle .toggle {
+  width: auto;
+  flex: none;
+}
+.anchorMeta strong {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 7px;
+}
+.anchorMeta small {
+  line-height: 1.8;
+}
+.subTitle {
+  font-weight: 500;
+  border-top: 1px solid var(--line);
+  padding-top: 8px;
+  margin-top: 3px;
+}
+.subTitle svg,
+.anchorMeta svg {
+  color: var(--mint);
+}
+.subTitle input {
+  width: 55px;
+  padding: 3px 4px;
+}
+.motionBody label {
+  white-space: nowrap;
+  gap: 3px;
+}
+.motionBody label input[type="range"] {
+  width: 48%;
+}
+.motionBody select {
+  padding: 4px;
+}
+@media (max-width: 1200px) {
+  .inspector .panelTabs {
+    top: -12px;
+    margin-top: -12px;
+  }
+  .curveNav span {
+    font-size: 11px;
+  }
+}
+.nestedPicture {
+  overflow: hidden;
+  isolation: isolate;
+}
+.nestedPicture > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.tools .backGroup {
+  max-width: 125px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.tools .backGroup svg {
+  flex-shrink: 0;
+}
+.compDialog.modal {
+  width: 360px;
+  display: grid;
+  gap: 14px;
+}
+.compDialog section {
+  display: grid;
+  gap: 8px;
+  overflow: auto;
+  max-height: 36vh;
+}
+.compDialog section label {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  overflow-wrap: anywhere;
+  justify-content: flex-start;
+}
+.compDialog section input {
+  width: 15px;
+  flex-shrink: 0;
+}
+@media (max-width: 1200px) {
+  .editor .tools button {
+    padding-inline: 4px;
+    gap: 3px;
+  }
+  .editor .tools input {
+    width: 70px;
+    margin-inline: 3px;
+  }
+  .editor .tools .backGroup {
+    max-width: 86px;
+  }
+}
